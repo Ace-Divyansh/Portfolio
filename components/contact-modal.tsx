@@ -53,7 +53,7 @@ export function ContactModal({ variant = "light" }: { variant?: "light" | "dark"
           greenOffset={3}
           blueOffset={5}
           backgroundOpacity={0.1}
-          className="w-full border border-white/20 bg-white/12 shadow-[0_10px_30px_rgba(6,8,24,0.22)]"
+          className="contact-modal-glass w-full border border-white/20 bg-white/12 shadow-[0_10px_30px_rgba(6,8,24,0.22)]"
         >
           <div className="w-full p-6 sm:p-8">
             <DialogHeader>
