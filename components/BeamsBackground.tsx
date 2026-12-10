@@ -36,7 +36,8 @@ function getSectionTop(main: HTMLElement, index: number) {
 }
 
 export function BeamsBackground() {
-  const [color, setColor] = useState(sectionColors.home)
+  const [sectionId, setSectionId] = useState("home")
+  const color = sectionColors[sectionId] ?? sectionColors.home
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"))
@@ -57,7 +58,7 @@ export function BeamsBackground() {
         (main && center < getSectionTop(main, 0)
           ? sections[0]
           : sections[sections.length - 1])
-      setColor(sectionColors[currentSection?.id ?? "home"] ?? sectionColors.home)
+      setSectionId(currentSection?.id ?? "home")
     }
 
     const onScroll = () => {
@@ -91,7 +92,7 @@ export function BeamsBackground() {
         twist={0}
         fillLight={0.2}
         speed={1}
-        brightness={2.5}
+        brightness={sectionId === "home" ? 3.5 : 2.5}
         glow={0.85}
         grain={0.35}
         variation={0}

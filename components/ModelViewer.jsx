@@ -338,10 +338,10 @@ const ModelViewer = ({
   enableManualRotation = true,
   enableHoverRotation = true,
   enableManualZoom = true,
-  ambientIntensity = 0.3,
-  keyLightIntensity = 1,
-  fillLightIntensity = 0.5,
-  rimLightIntensity = 0.8,
+  ambientIntensity = 0.2,
+  keyLightIntensity = 2.2,
+  fillLightIntensity = 0.8,
+  rimLightIntensity = 1.6,
   environmentPreset = 'forest',
   autoFrame = false,
   placeholderSrc,
@@ -433,9 +433,22 @@ const ModelViewer = ({
         {environmentPreset !== 'none' && <Environment preset={environmentPreset} background={false} />}
 
         <ambientLight intensity={ambientIntensity} />
-        <directionalLight position={[5, 5, 5]} intensity={keyLightIntensity} castShadow />
-        <directionalLight position={[-5, 2, 5]} intensity={fillLightIntensity} />
-        <directionalLight position={[0, 4, -5]} intensity={rimLightIntensity} />
+        <directionalLight
+          position={[4, 6, 5]}
+          intensity={keyLightIntensity}
+          color="#fff1dc"
+          castShadow
+        />
+        <directionalLight
+          position={[-5, 2, 4]}
+          intensity={fillLightIntensity}
+          color="#c7ddff"
+        />
+        <directionalLight
+          position={[0, 4, -5]}
+          intensity={rimLightIntensity}
+          color="#ffd1a3"
+        />
 
         <ContactShadows ref={contactRef} position={[0, -0.5, 0]} opacity={0} scale={10} blur={2} />
 
