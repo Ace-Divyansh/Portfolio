@@ -6,6 +6,7 @@ import { Download } from "lucide-react"
 import { motion } from "framer-motion"
 import Magnet from "@/components/Magnet"
 import Image from "next/image"
+import logoitch from "../self image/logoitch.png"
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -67,7 +68,7 @@ export function AboutSection() {
               className="mt-6 text-base leading-relaxed sm:text-lg"
               style={{ color: "rgba(255,255,255,0.85)" }}
             >
-              I am an aspiring AAA game developer with a deep passion for crafting immersive
+              Being the Co-founder of our game studio Soberpixels, I am a game developer with a deep passion for crafting immersive
               worlds and compelling interactive experiences. From concept art to code,
               I pour everything into each project. My goal is to build games that leave a
               lasting impression -- blending strong narrative design with polished
@@ -107,7 +108,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* Keep the portrait below the copy on small screens; it remains anchored on desktop. */}
+      {/* Keep the logo below the copy on small screens; it remains anchored on desktop. */}
       <motion.div
         variants={fadeUp}
         initial="hidden"
@@ -117,10 +118,10 @@ export function AboutSection() {
         className="relative mx-auto mt-4 mb-[-100px] w-[min(300px,78vw)] shrink-0 -translate-y-[100px] select-none md:pointer-events-none md:absolute md:bottom-0 md:left-17 md:mt-0 md:mb-0 md:w-[clamp(300px,40vw,550px)] md:translate-y-0"
       >
         <Image
-          src="/my-image.png"
-          alt="Divyansh Porwal"
-          width={520}
-          height={780}
+          src={logoitch}
+          alt="Divyansh Porwal logo"
+          width={817}
+          height={817}
           sizes="(max-width: 768px) 300px, 40vw"
           className="w-full object-cover object-top"
           style={{ display: "block" }}
