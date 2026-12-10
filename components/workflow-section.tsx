@@ -3,7 +3,6 @@
 import { motion } from "framer-motion"
 import { Code2, Gamepad2, Rocket, SearchCheck } from "lucide-react"
 import LogoLoop from "@/components/LogoLoop"
-import SpotlightCard from "@/components/SpotlightCard"
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -88,7 +87,7 @@ export function WorkflowSection() {
   return (
     <section
       id="workflow"
-      className="relative flex min-h-screen items-center overflow-hidden pb-36 pt-24 lg:pb-40 lg:pt-32"
+      className="workflow-section relative flex min-h-dvh items-center overflow-hidden pb-24 pt-20 lg:pb-24 lg:pt-24"
     >
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
         <div className="md:ml-auto md:max-w-5xl md:text-right">
@@ -115,7 +114,7 @@ export function WorkflowSection() {
 
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="workflow-grid mt-8 grid gap-4 md:grid-cols-2">
           {workflowSteps.map((step, index) => {
             const Icon = step.icon
 
@@ -129,20 +128,17 @@ export function WorkflowSection() {
                 custom={index + 4}
                 className="h-full"
               >
-                <SpotlightCard
-                  className="h-full rounded-xl border border-white/65 bg-white/10 p-8 backdrop-blur-lg"
-                  spotlightColor="rgb(255, 93, 198)"
-                >
+                <div className="workflow-card h-full rounded-xl border border-white/65 bg-white/10 p-6 backdrop-blur-lg">
                   <div className="flex items-center gap-3 md:justify-end">
                     <h3 className="text-xl font-semibold text-white">{step.title}</h3>
                     <div className="flex size-10 items-center justify-center rounded-lg border border-white/45 bg-white/10">
                       <Icon className="size-5 text-white/90" />
                     </div>
                   </div>
-                  <p className="mt-6 text-sm leading-relaxed text-white/85 sm:text-base md:text-right">
+                  <p className="workflow-card__description mt-4 text-sm leading-relaxed text-white/85 sm:text-base md:text-right">
                     {step.description}
                   </p>
-                </SpotlightCard>
+                </div>
               </motion.div>
             )
           })}
