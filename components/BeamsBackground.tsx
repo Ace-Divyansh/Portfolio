@@ -10,6 +10,31 @@ const sectionColors: Record<string, string> = {
   contact: "#c4ced3",
 }
 
+function getDocumentTop(element: HTMLElement) {
+  let top = 0
+  let current: HTMLElement | null = element
+
+  while (current) {
+    top += current.offsetTop
+    current = current.offsetParent as HTMLElement | null
+  }
+
+  return top
+}
+
+function getSectionTop(main: HTMLElement, index: number) {
+  const wrappers = Array.from(
+    main.querySelectorAll<HTMLElement>("[data-scroll-section]")
+  )
+
+  return (
+    getDocumentTop(main) +
+    wrappers
+      .slice(0, index)
+      .reduce((offset, wrapper) => offset + wrapper.offsetHeight, 0)
+  )
+}
+
 export function BeamsBackground() {
   const [color, setColor] = useState(sectionColors.home)
 
@@ -19,15 +44,20 @@ export function BeamsBackground() {
 
     const updateColor = () => {
       frame = 0
-      const center = window.innerHeight / 2
-      const activeSection = sections.find((section) => {
-        const bounds = section.getBoundingClientRect()
-        return bounds.top <= center && bounds.bottom >= center
+      const center = window.scrollY + window.innerHeight / 2
+      const main = sections[0]?.closest<HTMLElement>("main")
+      const activeSection = main && sections.find((section) => {
+        const wrapper = section.closest<HTMLElement>("[data-scroll-section]")
+        const index = Number(wrapper?.dataset.scrollSection ?? 0)
+        const top = getSectionTop(main, index)
+        return top <= center && top + section.offsetHeight > center
       })
-
-      if (activeSection) {
-        setColor(sectionColors[activeSection.id] ?? sectionColors.home)
-      }
+      const currentSection =
+        activeSection ??
+        (main && center < getSectionTop(main, 0)
+          ? sections[0]
+          : sections[sections.length - 1])
+      setColor(sectionColors[currentSection?.id ?? "home"] ?? sectionColors.home)
     }
 
     const onScroll = () => {
@@ -53,13 +83,24 @@ export function BeamsBackground() {
     >
       <Beams
         color={color}
-        beamWidth={170}
-        rotation={30}
-        speed={0.7}
-        brightness={1.2}
-        glow={0.5}
+        beamWidth={140}
+        rotation={20}
+        waveLength={233}
+        depth={1}
+        sharpness={0.6}
+        twist={0}
+        fillLight={0.2}
+        speed={1}
+        brightness={2.5}
+        glow={0.85}
+        grain={0.35}
+        variation={0}
+        mouseStrength={1}
         quality={0.65}
-        mouseInteraction={false}
+        mouseInteraction={true}
+        intro={true}
+        fade={0}
+        opacity={1}
         backgroundColor="#0d0a14"
         dpr={undefined}
         className="h-full w-full"

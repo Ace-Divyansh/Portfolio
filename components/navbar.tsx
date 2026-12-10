@@ -23,10 +23,8 @@ export function Navbar() {
       return
     }
 
-    // For other sections: find the target section element, walk up to its
-    // sticky wrapper parent, then sum the scrollHeight of every preceding
-    // sibling wrapper inside <main>. This avoids all position/offset APIs
-    // that break under sticky positioning.
+    // For other sections, sum preceding sticky section wrappers. This avoids
+    // position APIs that report the pinned position instead of flow position.
     const section = document.getElementById(sectionId)
     if (!section) {
       window.location.assign(target)
@@ -41,9 +39,10 @@ export function Navbar() {
     }
 
     let scrollTarget = 0
-    for (const child of Array.from(main.children)) {
+    const wrappers = main.querySelectorAll<HTMLElement>("[data-scroll-section]")
+    for (const child of Array.from(wrappers)) {
       if (child === wrapper) break
-      scrollTarget += (child as HTMLElement).scrollHeight
+      scrollTarget += child.scrollHeight
     }
 
     window.scrollTo({ top: scrollTarget, behavior: "smooth" })

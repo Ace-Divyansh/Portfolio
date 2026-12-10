@@ -23,16 +23,16 @@ export default function Home() {
       <Navbar />
       <main className="relative isolate">
         <BeamsBackground />
-        <ScrollFadeSection>
+        <ScrollFadeSection index={0}>
           <HeroSection />
         </ScrollFadeSection>
-        <ScrollFadeSection>
+        <ScrollFadeSection index={1}>
           <WorkflowSection />
         </ScrollFadeSection>
-        <ScrollFadeSection>
+        <ScrollFadeSection index={2}>
           <ProjectsSection />
         </ScrollFadeSection>
-        <ScrollFadeSection>
+        <ScrollFadeSection index={3}>
           <AboutSection />
         </ScrollFadeSection>
       </main>
