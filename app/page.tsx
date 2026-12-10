@@ -1,6 +1,8 @@
 import dynamic from "next/dynamic"
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
+import { BeamsBackground } from "@/components/BeamsBackground"
+import { ScrollFadeSection } from "@/components/scroll-fade-section"
 
 const WorkflowSection = dynamic(
   () => import("@/components/workflow-section").then((m) => m.WorkflowSection),
@@ -19,19 +21,20 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="relative">
-        <div className="sticky top-0 z-10">
+      <main className="relative isolate">
+        <BeamsBackground />
+        <ScrollFadeSection>
           <HeroSection />
-        </div>
-        <div className="sticky top-0 z-20">
+        </ScrollFadeSection>
+        <ScrollFadeSection>
           <WorkflowSection />
-        </div>
-        <div className="sticky top-0 z-30">
+        </ScrollFadeSection>
+        <ScrollFadeSection>
           <ProjectsSection />
-        </div>
-        <div className="sticky top-0 z-40">
+        </ScrollFadeSection>
+        <ScrollFadeSection>
           <AboutSection />
-        </div>
+        </ScrollFadeSection>
       </main>
     </div>
   )

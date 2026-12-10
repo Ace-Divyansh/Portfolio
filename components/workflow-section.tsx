@@ -89,7 +89,6 @@ export function WorkflowSection() {
     <section
       id="workflow"
       className="relative flex min-h-screen items-center overflow-hidden pb-36 pt-24 lg:pb-40 lg:pt-32"
-      style={{ backgroundColor: "#a21414" }}
     >
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
         <div className="md:ml-auto md:max-w-5xl md:text-right">
@@ -164,7 +163,7 @@ export function WorkflowSection() {
           speed={80}
           gap={38}
           fadeOut
-          fadeOutColor="#5b0a0a"
+          fadeOutColor="#a21414"
           logoHeight={40}
           ariaLabel="Platforms and tools I use"
           className="w-full py-4"

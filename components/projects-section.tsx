@@ -22,7 +22,6 @@ export function ProjectsSection() {
     <section
       id="projects"
       className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ backgroundColor: "#0c2340" }}
     >
       {/* Subtle grid overlay */}
       <div

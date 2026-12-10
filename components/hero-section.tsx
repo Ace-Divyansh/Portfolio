@@ -32,7 +32,6 @@ export function HeroSection() {
     <section
       id="home"
       className="relative flex min-h-screen items-center pb-20 pt-16"
-      style={{ backgroundColor: "#24103f" }}
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-6 lg:flex-row lg:gap-16 lg:px-10">
         {/* Left side - Name & Title */}

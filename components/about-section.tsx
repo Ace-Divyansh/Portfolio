@@ -21,7 +21,6 @@ export function AboutSection() {
     <section
       id="contact"
       className="relative flex min-h-screen flex-col items-center overflow-hidden md:flex-row"
-      style={{ backgroundColor: "#c4ced3" }}
     >
       {/* Subtle grid overlay */}
       <div
@@ -44,7 +43,7 @@ export function AboutSection() {
               viewport={{ once: true, amount: 0.3 }}
               custom={1}
               className="text-sm font-medium tracking-[0.2em] uppercase"
-              style={{ color: "rgba(12,35,64,0.65)" }}
+              style={{ color: "rgba(255,255,255,0.65)" }}
             >
               About Me
             </motion.p>
@@ -55,7 +54,7 @@ export function AboutSection() {
               viewport={{ once: true, amount: 0.3 }}
               custom={2}
               className="mt-4 font-display text-4xl font-black tracking-tight text-balance sm:text-5xl lg:text-6xl"
-              style={{ color: "#0c2340" }}
+              style={{ color: "#ffffff" }}
             >
               Crafting Worlds, One Game at a Time
             </motion.h2>
@@ -66,7 +65,7 @@ export function AboutSection() {
               viewport={{ once: true, amount: 0.3 }}
               custom={3}
               className="mt-6 text-base leading-relaxed sm:text-lg"
-              style={{ color: "rgba(12,35,64,0.85)" }}
+              style={{ color: "rgba(255,255,255,0.85)" }}
             >
               I am an aspiring AAA game developer with a deep passion for crafting immersive
               worlds and compelling interactive experiences. From concept art to code,
@@ -90,8 +89,8 @@ export function AboutSection() {
                   size="lg"
                   className="rounded-full border px-8 transition-all hover:scale-105"
                   style={{
-                    borderColor: "rgba(12,35,64,0.35)",
-                    color: "#0c2340",
+                    borderColor: "rgba(255,255,255,0.35)",
+                    color: "#ffffff",
                     backgroundColor: "transparent",
                   }}
                   asChild
