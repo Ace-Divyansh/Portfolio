@@ -8,7 +8,7 @@ const sectionColors = {
   workflow: "#a21414",
   projects: "#009f8d",
   contact: "#6a1562",
-  projectLanding: "#C9A84C",
+  projectLanding: "#ffdc42",
 } as const
 
 type SectionId = keyof typeof sectionColors
