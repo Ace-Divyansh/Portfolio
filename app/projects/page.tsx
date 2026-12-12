@@ -125,27 +125,29 @@ function ProjectSection({
           >
             <div
               className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/20 bg-white/5 shadow-2xl"
-              onMouseEnter={handlePosterHover}
-              onMouseLeave={handlePosterLeave}
+              onMouseEnter={clipSrc ? handlePosterHover : undefined}
+              onMouseLeave={clipSrc ? handlePosterLeave : undefined}
             >
               <Image
                 src={posterSrc}
                 alt={`${title} poster`}
                 fill
-                className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+                className={`object-cover transition-opacity duration-300 ${clipSrc ? "group-hover:opacity-0" : ""}`}
                 sizes="(max-width: 1024px) 80vw, 35vw"
                 priority={index === 1}
               />
-              <video
-                ref={videoRef}
-                className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                muted
-                loop
-                playsInline
-                preload="none"
-              >
-                <source src={clipSrc} type="video/mp4" />
-              </video>
+              {clipSrc ? (
+                <video
+                  ref={videoRef}
+                  className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                >
+                  <source src={clipSrc} type="video/mp4" />
+                </video>
+              ) : null}
             </div>
           </motion.div>
 
@@ -243,7 +245,7 @@ export default function ProjectsPage() {
         style={{
           backgroundColor: "#0A0F1E",
           backgroundImage:
-            "linear-gradient(to bottom, #0A0F1E 0%, #0A0F1E 65%, #312E81 100%)",
+            "linear-gradient(to bottom, #0A0F1E 0%, #0A0F1E 65%, #24103F 100%)",
         }}
       >
         {/* Grid overlay */}
@@ -379,38 +381,38 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ── Project 01 ── Indigo ── Right aligned ── */}
+      {/* ── Project 01 ── Dark Purple ── Right aligned ── */}
       <ProjectSection
         index={1}
-        bgColor="#312E81"
-        nextBgColor="#24103F"
-        textColor="#FFFFFF"
-        subtitleColor="rgba(255,255,255,0.65)"
-        mutedColor="rgba(255,255,255,0.4)"
-        accentColor="#A5B4FC"
-        align="right"
-        title="Kaos Balls"
-        description="Pure, frantic arcade fun. Take control of six different paddles in this 3D board-style game, managing chaotic ball drops to rack up massive scores before you get overwhelmed."
-        link="https://diwision.itch.io/kaos-balls"
-        posterSrc="/posters/KaosBalls.png"
-        clipSrc="/game-clips/KaosBalls.mp4"
-      />
-
-      {/* ── Project 02 ── Dark Purple ── Left aligned ── */}
-      <ProjectSection
-        index={2}
         bgColor="#24103F"
-        nextBgColor="#3B2D8E"
+        nextBgColor="#df4088"
         textColor="#FFFFFF"
         subtitleColor="rgba(255,255,255,0.65)"
         mutedColor="rgba(255,255,255,0.4)"
         accentColor="#F9DE58"
-        align="left"
+        align="right"
         title="Dr Drift Punk"
         description="Our first ever game as a studio, Drift and dodge the traffic in a neon soaked Cyberpunk environment in this fast paced driving game!"
         link="https://sober-pixels-studio.itch.io/drdriftpunk"
         posterSrc="/posters/DrDriftPunk.png"
         clipSrc=""
+      />
+
+      {/* ── Project 02 ── Faded Pink ── Left aligned ── */}
+      <ProjectSection
+        index={2}
+        bgColor="#df4088"
+        nextBgColor="#3B2D8E"
+        textColor="#FFFFFF"
+        subtitleColor="rgba(255,255,255,0.65)"
+        mutedColor="rgba(255,255,255,0.4)"
+        accentColor="#A5B4FC"
+        align="left"
+        title="Kaos Balls"
+        description="Pure, frantic arcade fun. Take control of six different paddles in this 3D board-style game, managing chaotic ball drops to rack up massive scores before you get overwhelmed."
+        link="https://diwision.itch.io/kaos-balls"
+        posterSrc="/posters/KaosBalls.png"
+        clipSrc="/game-clips/KaosBalls.mp4"
       />
 
       {/* ── Project 03 ── Violet-Blue ── Left aligned ── */}
