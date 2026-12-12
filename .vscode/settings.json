@@ -1,3 +1,4 @@
 {
-    "github.copilot.chat.copilotMemory.enabled": true
+    "github.copilot.chat.copilotMemory.enabled": true,
+    "npm.packageManager": "pnpm"
 }

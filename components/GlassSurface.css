@@ -46,7 +46,9 @@
 }
 
 .glass-surface--svg.contact-modal-glass {
-  backdrop-filter: var(--filter-id, url(#glass-filter)) saturate(var(--glass-saturation, 1)) blur(2px);
+  background: rgba(12, 14, 22, 0.35);
+  backdrop-filter: var(--filter-id, url(#glass-filter)) saturate(var(--glass-saturation, 1)) blur(16px);
+  -webkit-backdrop-filter: var(--filter-id, url(#glass-filter)) saturate(var(--glass-saturation, 1)) blur(16px);
 }
 
 .glass-surface--fallback {
@@ -62,8 +64,9 @@
 }
 
 .glass-surface--fallback.contact-modal-glass {
-  backdrop-filter: blur(2px) saturate(1.8) brightness(1.1);
-  -webkit-backdrop-filter: blur(2px) saturate(1.8) brightness(1.1);
+  background: rgba(12, 14, 22, 0.35);
+  backdrop-filter: blur(16px) saturate(1.8) brightness(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8) brightness(1.1);
 }
 
 @media (prefers-color-scheme: dark) {
