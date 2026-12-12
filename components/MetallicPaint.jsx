@@ -264,7 +264,7 @@ export default function MetallicPaint({
   contrast = 0.5,
   angle = 0,
   fresnel = 1,
-  lightColor = '#ffffff',
+  lightColor = '#fffab0',
   darkColor = '#000000',
   patternSharpness = 1,
   waveAmplitude = 1,
@@ -273,7 +273,7 @@ export default function MetallicPaint({
   mouseAnimation = false,
   distortion = 1,
   contour = 0.2,
-  tintColor = '#feb3ff'
+  tintColor = '#ffeb69'
 }) {
   const canvasRef = useRef(null);
   const glRef = useRef(null);

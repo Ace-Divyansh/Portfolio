@@ -218,7 +218,10 @@ function ProjectSection({
               <Button
                 size="lg"
                 className="rounded-full px-8 text-sm font-semibold transition-all hover:scale-105"
-                style={{ backgroundColor: accentColor, color: bgColor }}
+                style={{
+                  backgroundColor: `color-mix(in srgb, ${bgColor} 50%, white)`,
+                  color: "#0A0F1E",
+                }}
                 asChild
               >
                 <a href={link || "#"} target="_blank" rel="noopener noreferrer">
@@ -385,7 +388,7 @@ export default function ProjectsPage() {
       <ProjectSection
         index={1}
         bgColor="#24103F"
-        nextBgColor="#df4088"
+        nextBgColor="#8e2d83"
         textColor="#FFFFFF"
         subtitleColor="rgba(255,255,255,0.65)"
         mutedColor="rgba(255,255,255,0.4)"
@@ -401,7 +404,7 @@ export default function ProjectsPage() {
       {/* ── Project 02 ── Faded Pink ── Left aligned ── */}
       <ProjectSection
         index={2}
-        bgColor="#df4088"
+        bgColor="#8e2d83"
         nextBgColor="#3B2D8E"
         textColor="#FFFFFF"
         subtitleColor="rgba(255,255,255,0.65)"
@@ -409,7 +412,7 @@ export default function ProjectsPage() {
         accentColor="#A5B4FC"
         align="left"
         title="Kaos Balls"
-        description="Pure, frantic arcade fun. Take control of six different paddles in this 3D board-style game, managing chaotic ball drops to rack up massive scores before you get overwhelmed."
+        description="My first ever published game back in 2021, Kaos balls is a Pure, frantic arcade fun. Take control of six different paddles in this 3D board-style game, managing chaotic ball drops to rack up massive scores before you get overwhelmed."
         link="https://diwision.itch.io/kaos-balls"
         posterSrc="/posters/KaosBalls.png"
         clipSrc="/game-clips/KaosBalls.mp4"
