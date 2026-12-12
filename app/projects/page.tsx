@@ -28,6 +28,9 @@ const tools = [
   "Maya",
 ]
 
+const projectSectionHeight =
+  "min-h-[max(100svh,1200px)] lg:min-h-[max(100svh,900px)]"
+
 interface ProjectSectionProps {
   index: number
   bgColor: string
@@ -75,7 +78,7 @@ function ProjectSection({
 
   return (
     <section
-      className="relative flex min-h-screen items-center overflow-hidden"
+      className={`relative flex ${projectSectionHeight} items-center overflow-hidden`}
       style={{
         backgroundColor: bgColor,
         backgroundImage: nextBgColor
@@ -236,7 +239,7 @@ export default function ProjectsPage() {
 
       {/* ── Hero Section ── Dark Navy + Gold ── */}
       <section
-        className="relative flex min-h-screen items-center overflow-hidden"
+        className={`relative flex ${projectSectionHeight} items-center overflow-hidden`}
         style={{
           backgroundColor: "#0A0F1E",
           backgroundImage:
