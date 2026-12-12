@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Linkedin, Mail, Instagram } from "lucide-react"
-import GlassSurface from "@/components/GlassSurface"
 
 export function ContactModal({ variant = "light" }: { variant?: "light" | "dark" }) {
   return (
@@ -38,24 +37,14 @@ export function ContactModal({ variant = "light" }: { variant?: "light" | "dark"
         )}
       </DialogTrigger>
       <DialogContent className="border-0 bg-transparent p-0 shadow-none sm:max-w-md [&_[data-slot=dialog-close]]:text-white/70 [&_[data-slot=dialog-close]:hover]:text-white">
-        <GlassSurface
-          width="100%"
-          height="auto"
-          borderRadius={24}
-          borderWidth={0.06}
-          brightness={62}
-          opacity={0.66}
-          blur={5}
-          displace={0.22}
-          saturation={1.08}
-          distortionScale={-72}
-          redOffset={0}
-          greenOffset={3}
-          blueOffset={5}
-          backgroundOpacity={0.1}
-          className="contact-modal-glass w-full border border-white/20 bg-white/12 shadow-[0_10px_30px_rgba(6,8,24,0.22)]"
+        <div
+          className="contact-modal-surface w-full"
+          style={{
+            backdropFilter: "blur(28px) saturate(1.6)",
+            WebkitBackdropFilter: "blur(28px) saturate(1.6)",
+          }}
         >
-          <div className="w-full p-6 sm:p-8">
+          <div className="relative z-10 w-full p-6 sm:p-8">
             <DialogHeader>
               <DialogTitle className="font-display text-2xl font-bold text-white">
                 {"Let's Connect"}
@@ -109,7 +98,7 @@ export function ContactModal({ variant = "light" }: { variant?: "light" | "dark"
               </a>
             </div>
           </div>
-        </GlassSurface>
+        </div>
       </DialogContent>
     </Dialog>
   )
