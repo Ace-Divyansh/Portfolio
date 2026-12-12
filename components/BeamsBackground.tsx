@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Beams } from "@/components/Beams"
 
 const sectionColors: Record<string, string> = {
-  home: "#1b263b",
+  home: "#0f3d93",
   workflow: "#a21414",
   projects: "#009f8d",
   contact: "#6a1562",

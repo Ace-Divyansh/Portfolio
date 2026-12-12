@@ -31,6 +31,7 @@ const tools = [
 interface ProjectSectionProps {
   index: number
   bgColor: string
+  nextBgColor?: string
   textColor: string
   subtitleColor: string
   mutedColor: string
@@ -46,6 +47,7 @@ interface ProjectSectionProps {
 function ProjectSection({
   index,
   bgColor,
+  nextBgColor,
   textColor,
   subtitleColor,
   mutedColor,
@@ -74,7 +76,12 @@ function ProjectSection({
   return (
     <section
       className="relative flex min-h-screen items-center overflow-hidden"
-      style={{ backgroundColor: bgColor }}
+      style={{
+        backgroundColor: bgColor,
+        backgroundImage: nextBgColor
+          ? `linear-gradient(to bottom, ${bgColor} 0%, ${bgColor} 65%, ${nextBgColor} 100%)`
+          : undefined,
+      }}
     >
       {/* Grid overlay */}
       <div
@@ -230,7 +237,11 @@ export default function ProjectsPage() {
       {/* ── Hero Section ── Dark Navy + Gold ── */}
       <section
         className="relative flex min-h-screen items-center overflow-hidden"
-        style={{ backgroundColor: "#0A0F1E" }}
+        style={{
+          backgroundColor: "#0A0F1E",
+          backgroundImage:
+            "linear-gradient(to bottom, #0A0F1E 0%, #0A0F1E 65%, #312E81 100%)",
+        }}
       >
         {/* Grid overlay */}
         <div
@@ -369,6 +380,7 @@ export default function ProjectsPage() {
       <ProjectSection
         index={1}
         bgColor="#312E81"
+        nextBgColor="#24103F"
         textColor="#FFFFFF"
         subtitleColor="rgba(255,255,255,0.65)"
         mutedColor="rgba(255,255,255,0.4)"
@@ -385,6 +397,7 @@ export default function ProjectsPage() {
       <ProjectSection
         index={2}
         bgColor="#24103F"
+        nextBgColor="#3B2D8E"
         textColor="#FFFFFF"
         subtitleColor="rgba(255,255,255,0.65)"
         mutedColor="rgba(255,255,255,0.4)"
@@ -401,6 +414,7 @@ export default function ProjectsPage() {
       <ProjectSection
         index={3}
         bgColor="#3B2D8E"
+        nextBgColor="#1E3A5F"
         textColor="#FFFFFF"
         subtitleColor="rgba(255,255,255,0.65)"
         mutedColor="rgba(255,255,255,0.4)"
