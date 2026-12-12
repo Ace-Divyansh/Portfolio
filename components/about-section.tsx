@@ -68,7 +68,7 @@ export function AboutSection() {
               className="mt-6 text-base leading-relaxed sm:text-lg"
               style={{ color: "rgba(255,255,255,0.85)" }}
             >
-              Being the Co-founder of our game studio Soberpixels, I am a game developer with a deep passion for crafting immersive
+              Being the Co-founder of our game studio Soberpixels, I am a game developer riddled with a deep passion for crafting immersive
               worlds and compelling interactive experiences. From concept art to code,
               I pour everything into each project. My goal is to build games that leave a
               lasting impression -- blending strong narrative design with polished

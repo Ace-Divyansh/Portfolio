@@ -3,11 +3,18 @@
 import { useEffect, useState } from "react"
 import { Beams } from "@/components/Beams"
 
-const sectionColors: Record<string, string> = {
-  home: "#1b263b",
+const sectionColors = {
+  home: "#1561ef",
   workflow: "#a21414",
   projects: "#009f8d",
   contact: "#6a1562",
+  projectLanding: "#C9A84C",
+} as const
+
+type SectionId = keyof typeof sectionColors
+
+function isSectionId(value: string): value is SectionId {
+  return Object.prototype.hasOwnProperty.call(sectionColors, value)
 }
 
 function getDocumentTop(element: HTMLElement) {
@@ -36,21 +43,26 @@ function getSectionTop(main: HTMLElement, index: number) {
 }
 
 export function BeamsBackground() {
-  const [sectionId, setSectionId] = useState("home")
-  const color = sectionColors[sectionId] ?? sectionColors.home
+  const [activeSectionId, setActiveSectionId] = useState<SectionId>("home")
+  const color = sectionColors[activeSectionId]
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"))
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main section[id], section[data-beam-section]")
+    )
     let frame = 0
 
     const updateColor = () => {
       frame = 0
       const center = window.scrollY + window.innerHeight / 2
       const main = sections[0]?.closest<HTMLElement>("main")
-      const activeSection = main && sections.find((section) => {
+      const activeSection = sections.find((section) => {
         const wrapper = section.closest<HTMLElement>("[data-scroll-section]")
         const index = Number(wrapper?.dataset.scrollSection ?? 0)
-        const top = getSectionTop(main, index)
+        const top =
+          wrapper && main
+            ? getSectionTop(main, index)
+            : section.getBoundingClientRect().top + window.scrollY
         return top <= center && top + section.offsetHeight > center
       })
       const currentSection =
@@ -58,7 +70,10 @@ export function BeamsBackground() {
         (main && center < getSectionTop(main, 0)
           ? sections[0]
           : sections[sections.length - 1])
-      setSectionId(currentSection?.id ?? "home")
+      const currentSectionId = currentSection?.dataset.beamSection ?? currentSection?.id
+      setActiveSectionId(
+        currentSectionId && isSectionId(currentSectionId) ? currentSectionId : "home"
+      )
     }
 
     const onScroll = () => {
@@ -92,7 +107,7 @@ export function BeamsBackground() {
         twist={0}
         fillLight={0.2}
         speed={1}
-        brightness={sectionId === "home" ? 3.5 : 2.5}
+        brightness={activeSectionId === "home" ? 3.5 : 2.5}
         glow={0.85}
         grain={0.35}
         variation={0}

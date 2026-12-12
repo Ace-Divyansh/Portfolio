@@ -7,6 +7,7 @@ import { useRef } from "react"
 import { ArrowLeft, ArrowUpRight, Wrench } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
+import { BeamsBackground } from "@/components/BeamsBackground"
 
 const MetallicPaint = dynamic(() => import("@/components/MetallicPaint"), { ssr: false })
 
@@ -73,8 +74,9 @@ function ProjectSection({
 
   return (
     <section
-      className="relative flex min-h-screen items-center overflow-hidden"
-      style={{ backgroundColor: bgColor }}
+      data-beam-section="projects"
+      className="relative z-10 flex min-h-screen items-center overflow-hidden"
+      style={{ backgroundColor: `${bgColor}B3` }}
     >
       {/* Grid overlay */}
       <div
@@ -224,13 +226,14 @@ function ProjectSection({
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen">
+    <div className="relative isolate min-h-screen">
+      <BeamsBackground />
       <Navbar />
-
       {/* ── Hero Section ── Dark Navy + Gold ── */}
       <section
-        className="relative flex min-h-screen items-center overflow-hidden"
-        style={{ backgroundColor: "#0A0F1E" }}
+        data-beam-section="projectLanding"
+        className="relative z-10 flex min-h-screen items-center overflow-hidden"
+        style={{ backgroundColor: "rgba(10, 15, 30, 0.7)" }}
       >
         {/* Grid overlay */}
         <div
