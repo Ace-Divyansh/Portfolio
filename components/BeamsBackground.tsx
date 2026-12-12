@@ -4,10 +4,10 @@ import { useEffect, useState } from "react"
 import { Beams } from "@/components/Beams"
 
 const sectionColors: Record<string, string> = {
-  home: "#24103f",
+  home: "#4c04aa",
   workflow: "#a21414",
-  projects: "#0c2340",
-  contact: "#c4ced3",
+  projects: "#7c009f",
+  contact: "#fcd600",
 }
 
 function getDocumentTop(element: HTMLElement) {
