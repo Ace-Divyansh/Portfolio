@@ -3,6 +3,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.dialog-backdrop-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
 :root {
   --background: #F5F0E8;
   --foreground: #1A1A1A;
