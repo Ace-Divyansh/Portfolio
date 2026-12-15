@@ -1,6 +1,6 @@
 import { Suspense, useRef, useLayoutEffect, useEffect, useMemo } from 'react';
 import { Canvas, useFrame, useLoader, useThree, invalidate } from '@react-three/fiber';
-import { OrbitControls, useGLTF, useFBX, useProgress, Html, Environment, ContactShadows } from '@react-three/drei';
+import { OrbitControls, useGLTF, useFBX, useProgress, Html, Environment } from '@react-three/drei';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader';
 import * as THREE from 'three';
 
@@ -95,8 +95,8 @@ const ModelInner = ({
 
     g.traverse(o => {
       if (o.isMesh) {
-        o.castShadow = true;
-        o.receiveShadow = true;
+        o.castShadow = false;
+        o.receiveShadow = false;
         if (fadeIn) {
           o.material.transparent = true;
           o.material.opacity = 0;
@@ -353,7 +353,6 @@ const ModelViewer = ({
 }) => {
   useEffect(() => void useGLTF.preload(url), [url]);
   const pivot = useRef(new THREE.Vector3()).current;
-  const contactRef = useRef(null);
   const rendererRef = useRef(null);
   const sceneRef = useRef(null);
   const cameraRef = useRef(null);
@@ -367,24 +366,12 @@ const ModelViewer = ({
       s = sceneRef.current,
       c = cameraRef.current;
     if (!g || !s || !c) return;
-    g.shadowMap.enabled = false;
-    const tmp = [];
-    s.traverse(o => {
-      if (o.isLight && 'castShadow' in o) {
-        tmp.push({ l: o, cast: o.castShadow });
-        o.castShadow = false;
-      }
-    });
-    if (contactRef.current) contactRef.current.visible = false;
     g.render(s, c);
     const urlPNG = g.domElement.toDataURL('image/png');
     const a = document.createElement('a');
     a.download = 'model.png';
     a.href = urlPNG;
     a.click();
-    g.shadowMap.enabled = true;
-    tmp.forEach(({ l, cast }) => (l.castShadow = cast));
-    if (contactRef.current) contactRef.current.visible = true;
     invalidate();
   };
 
@@ -416,14 +403,15 @@ const ModelViewer = ({
       )}
 
       <Canvas
-        shadows
+        dpr={[1, 1.5]}
         frameloop="demand"
-        gl={{ preserveDrawingBuffer: true, alpha: true }}
+        gl={{ preserveDrawingBuffer: showScreenshotButton, alpha: true }}
         onCreated={({ gl, scene, camera }) => {
           rendererRef.current = gl;
           sceneRef.current = scene;
           cameraRef.current = camera;
           gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.2;
           gl.outputColorSpace = THREE.SRGBColorSpace;
           gl.setClearColor(0x000000, 0);
         }}
@@ -437,7 +425,6 @@ const ModelViewer = ({
           position={[4, 6, 5]}
           intensity={keyLightIntensity}
           color="#fff1dc"
-          castShadow
         />
         <directionalLight
           position={[-5, 2, 4]}
@@ -449,8 +436,6 @@ const ModelViewer = ({
           intensity={rimLightIntensity}
           color="#ffd1a3"
         />
-
-        <ContactShadows ref={contactRef} position={[0, -0.5, 0]} opacity={0} scale={10} blur={2} />
 
         <Suspense fallback={<Loader placeholderSrc={placeholderSrc} />}>
           <ModelInner

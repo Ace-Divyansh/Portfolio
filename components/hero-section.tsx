@@ -92,6 +92,10 @@ export function HeroSection() {
               defaultZoom={1.3}
               minZoomDistance={1.2}
               maxZoomDistance={1.4}
+              ambientIntensity={0.65}
+              keyLightIntensity={2.8}
+              fillLightIntensity={1.4}
+              rimLightIntensity={1.9}
               enableMouseParallax={true}
               enableManualRotation={true}
               enableHoverRotation={true}
