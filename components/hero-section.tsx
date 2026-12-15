@@ -98,7 +98,7 @@ export function HeroSection() {
               enableManualZoom={false}
               autoFrame={false}
               autoRotate={false}
-              environmentPreset="city"
+              environmentPreset="none"
               showScreenshotButton={false}
               placeholderSrc=""
               onModelLoaded={() => {}}
